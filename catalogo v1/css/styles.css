@@ -1,0 +1,261 @@
+/* Estilos principales del catálogo */
+html {
+  box-sizing: border-box;
+}
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  background: #111;
+  color: white;
+  overflow-x: hidden;
+}
+
+header {
+  padding: 20px;
+  text-align: center;
+  background: #000;
+}
+
+h1 {
+  margin: 0;
+  color: hotpink;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.controls,
+.mobile-menu-bar,
+.catalogo {
+  max-width: 100%;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px;
+  background: #121212;
+  border-radius: 18px;
+  margin: 0 20px 20px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+}
+
+input,
+select,
+.btn {
+  box-sizing: border-box;
+}
+
+input,
+select {
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  outline: none;
+  background: #171717;
+  color: white;
+  min-width: 180px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+input::placeholder {
+  color: #aaa;
+}
+
+input:focus,
+select:focus {
+  border-color: hotpink;
+  transform: translateY(-1px);
+}
+
+.mobile-menu-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 20px 14px;
+  padding: 0 6px;
+}
+
+.mobile-title {
+  color: #ddd;
+  font-size: 0.95rem;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.menu-toggle {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.menu-toggle:hover {
+  transform: scale(1.03);
+  border-color: hotpink;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: white;
+  border-radius: 1px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menu-toggle span:nth-child(1) {
+  transform: translateY(-5px);
+}
+
+.menu-toggle span:nth-child(3) {
+  transform: translateY(5px);
+}
+
+.catalogo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+@media (max-width: 620px) {
+  body {
+    padding: 0 6px 10px;
+  }
+
+  header {
+    padding: 18px 10px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .mobile-menu-bar {
+    display: flex;
+  }
+
+  .controls {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0 10px 16px;
+    padding: 14px 12px;
+  }
+
+  .controls.open {
+    display: flex;
+  }
+
+  input,
+  select,
+  .btn {
+    width: 100%;
+  }
+
+  input,
+  select {
+    min-width: auto;
+  }
+
+  #buscador {
+    max-width: none;
+    margin: 0;
+  }
+
+  .catalogo {
+    padding: 16px 8px 20px;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .card img {
+    height: 160px;
+  }
+}
+
+@media (max-width: 420px) {
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .controls {
+    margin: 0 8px 14px;
+  }
+
+  .mobile-menu-bar {
+    margin: 0 8px 14px;
+  }
+}
+
+.card {
+  background: linear-gradient(180deg, #191919 0%, #131313 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.35);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.card-content {
+  padding: 18px;
+}
+
+.card h3 {
+  margin: 0;
+  color: hotpink;
+}
+
+.description {
+  margin: 10px 0;
+  color: #ddd;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.price {
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 12px;
+  background: hotpink;
+  color: black;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}

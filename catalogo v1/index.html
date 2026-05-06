@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Catálogo de Productos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Magic nails</h1>
+  </header>
+
+  <div class="mobile-menu-bar">
+    <button id="menuToggle" class="menu-toggle" aria-expanded="false" aria-label="Abrir filtros">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <span class="mobile-title">Filtros</span>
+  </div>
+
+  <div class="controls" id="controlPanel">
+    <input type="text" id="buscador" placeholder="Buscar producto...">
+
+    <select id="categoria">
+      <option value="todos">Todas las categorías</option>
+      <option value="uñas">Uñas</option>
+      <option value="gel">Gel</option>
+      <option value="accesorios">Accesorios</option>
+    </select>
+
+    <select id="precio">
+      <option value="todos">Todos los precios</option>
+      <option value="hasta150">Hasta $150</option>
+      <option value="150a180">$151 - $180</option>
+      <option value="mas180">Más de $180</option>
+    </select>
+
+    <button id="botonPrecio" class="btn">Filtrar por precio</button>
+  </div>
+
+  <div class="catalogo" id="catalogo"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
